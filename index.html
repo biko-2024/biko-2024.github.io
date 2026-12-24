@@ -73,7 +73,38 @@
       font-family: "DM Sans", "Segoe UI", Arial, sans-serif;
       font-size: 16px;
       line-height: 1.6;
-      transition: background-color .2s ease, color .2s ease;
+    }
+
+    /* Smoothly transition theme colors across surfaces and accent elements */
+    body,
+    header,
+    main,
+    footer,
+    section,
+    .wordmark span,
+    h1 .highlight::after,
+    .theme-controls,
+    .theme-toggle,
+    .theme-toggle svg,
+    .hero-portrait,
+    .hero-badge,
+    .button,
+    .project,
+    .project-number,
+    .project-mark,
+    .tag,
+    .tool-group,
+    .tool-group h3::before,
+    .detail-card,
+    .language-list span,
+    .footer-bottom {
+      transition:
+        background-color 0.28s ease,
+        color 0.28s ease,
+        border-color 0.28s ease,
+        box-shadow 0.28s ease,
+        fill 0.28s ease,
+        stroke 0.28s ease;
     }
 
     a { color: inherit; }
@@ -134,7 +165,12 @@
       background: var(--paper);
       color: var(--ink);
       cursor: pointer;
-      transition: transform .12s ease, background-color .15s ease, color .15s ease;
+      transition:
+        transform 0.12s ease,
+        background-color 0.28s ease,
+        color 0.28s ease,
+        border-color 0.28s ease,
+        box-shadow 0.28s ease;
     }
     .theme-toggle:hover { background: var(--accent); color: var(--accent-ink); transform: translate(1px, 1px); }
     .theme-toggle svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
@@ -202,7 +238,11 @@
       background: var(--surface);
       box-shadow: var(--shadow);
       transform: rotate(2deg);
-      transition: transform .2s ease;
+      transition:
+        transform 0.2s ease,
+        background-color 0.28s ease,
+        border-color 0.28s ease,
+        box-shadow 0.28s ease;
     }
     .hero-portrait:hover { transform: rotate(0deg); }
     .hero-portrait img {
@@ -240,7 +280,12 @@
       font-size: .84rem;
       font-weight: 850;
       text-decoration: none;
-      transition: transform .15s ease, box-shadow .15s ease;
+      transition:
+        transform 0.15s ease,
+        background-color 0.28s ease,
+        color 0.28s ease,
+        border-color 0.28s ease,
+        box-shadow 0.28s ease;
     }
     .button:hover { box-shadow: var(--shadow-hover); transform: translate(3px, 3px); }
     .button.primary { background: var(--accent); color: var(--accent-ink); }
@@ -293,7 +338,12 @@
       border: 2px solid var(--line);
       background: var(--surface);
       box-shadow: var(--shadow);
-      transition: transform .15s ease, box-shadow .15s ease;
+      transition:
+        transform 0.15s ease,
+        background-color 0.28s ease,
+        color 0.28s ease,
+        border-color 0.28s ease,
+        box-shadow 0.28s ease;
     }
     .project:hover { box-shadow: var(--shadow-hover); transform: translate(3px, 3px); }
     .project-number {
@@ -329,7 +379,7 @@
     }
     .project-links { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 16px; }
     .project-links .button { min-height: 36px; padding: 6px 12px; gap: 6px; font-size: .76rem; box-shadow: 2px 2px 0 var(--line); }
-    .project-links .button:hover { box-shadow: 1px 1px 0 var(--ink); transform: translate(1px, 1px); }
+    .project-links .button:hover { box-shadow: 1px 1px 0 var(--line); transform: translate(1px, 1px); }
 
     .toolbox {
       display: grid;
@@ -407,6 +457,30 @@
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      body,
+      header,
+      main,
+      footer,
+      section,
+      .wordmark span,
+      h1 .highlight::after,
+      .theme-controls,
+      .theme-toggle,
+      .theme-toggle svg,
+      .hero-portrait,
+      .hero-badge,
+      .button,
+      .project,
+      .project-number,
+      .project-mark,
+      .tag,
+      .tool-group,
+      .tool-group h3::before,
+      .detail-card,
+      .language-list span,
+      .footer-bottom {
+        transition: none;
+      }
     }
   </style>
 </head>
