@@ -73,7 +73,7 @@
 
     .hero {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 190px;
+      grid-template-columns: minmax(0, 1fr) 260px;
       align-items: center;
       gap: 44px;
       padding-block: clamp(58px, 10vw, 112px) 76px;
@@ -117,21 +117,39 @@
       font-size: clamp(1.02rem, 2vw, 1.25rem);
     }
     .hero-copy strong { color: var(--ink); }
-    .hero-stamp {
-      display: grid;
-      width: 170px;
-      aspect-ratio: 1;
-      align-content: center;
-      justify-items: center;
+    .hero-portrait {
+      position: relative;
+      width: 100%;
+      margin: 0;
+      transform: rotate(2deg);
+      transition: transform .2s ease;
+    }
+    .hero-portrait:hover { transform: rotate(0deg); }
+    .hero-portrait img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: top center;
+      border: 2px solid var(--line);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+    .hero-badge {
+      position: absolute;
+      bottom: 16px;
+      left: -12px;
+      padding: 6px 11px;
       border: 2px solid var(--line);
       background: var(--accent);
-      box-shadow: var(--shadow);
+      box-shadow: 3px 3px 0 var(--line);
       color: #111;
-      text-align: center;
-      transform: rotate(4deg);
+      font-size: .7rem;
+      font-weight: 950;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      transform: rotate(-3deg);
     }
-    .hero-stamp b { font-size: 2rem; line-height: 1.05; letter-spacing: -.06em; }
-    .hero-stamp span { margin-top: 8px; font-size: .68rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
     .actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 30px; }
     .button {
       display: inline-flex;
@@ -296,9 +314,8 @@
       .nav { gap: 14px; }
       .nav a { font-size: .75rem; }
       .hero { grid-template-columns: 1fr; gap: 28px; padding-block: 66px 59px; }
-      .hero-stamp { width: 112px; }
-      .hero-stamp b { font-size: 1.45rem; }
-      .hero-stamp span { font-size: .55rem; }
+      .hero-portrait { width: min(220px, 68%); }
+      .hero-badge { bottom: 12px; left: -8px; font-size: .64rem; }
       .project { grid-template-columns: 48px minmax(0, 1fr); gap: 15px; padding: 21px 17px; }
       .project-number { font-size: 2.1rem; }
       .project-mark { grid-column: 2; grid-row: 1; justify-self: start; margin-bottom: -5px; }
@@ -344,10 +361,10 @@
           </div>
           <p class="copy-feedback" id="copy-feedback" aria-live="polite"></p>
         </div>
-        <div class="hero-stamp" aria-label="Based in Addis Ababa, Ethiopia">
-          <b>ADD<br>ETH</b>
-          <span>Addis Ababa · Ethiopia</span>
-        </div>
+        <figure class="hero-portrait">
+          <img src="assets/bikila.jpg" alt="Portrait of Bikila Belay" width="895" height="1120">
+          <figcaption class="hero-badge" aria-label="Based in Addis Ababa, Ethiopia">ADD · ETH</figcaption>
+        </figure>
       </section>
 
       <section id="work" aria-labelledby="work-title">
