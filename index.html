@@ -73,7 +73,7 @@
 
     .hero {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 260px;
+      grid-template-columns: minmax(0, 1fr) minmax(240px, 340px);
       align-items: center;
       gap: 44px;
       padding-block: clamp(58px, 10vw, 112px) 76px;
@@ -120,7 +120,16 @@
     .hero-portrait {
       position: relative;
       width: 100%;
+      max-width: 340px;
+      aspect-ratio: 4 / 5;
+      height: auto;
       margin: 0;
+      overflow: hidden;
+      align-self: center;
+      justify-self: end;
+      border: 2px solid var(--line);
+      background: var(--surface);
+      box-shadow: var(--shadow);
       transform: rotate(2deg);
       transition: transform .2s ease;
     }
@@ -128,17 +137,14 @@
     .hero-portrait img {
       display: block;
       width: 100%;
-      aspect-ratio: 4 / 5;
+      height: 100%;
       object-fit: cover;
-      object-position: top center;
-      border: 2px solid var(--line);
-      background: var(--surface);
-      box-shadow: var(--shadow);
+      object-position: center top;
     }
     .hero-badge {
       position: absolute;
-      bottom: 16px;
-      left: -12px;
+      bottom: 14px;
+      left: 14px;
       padding: 6px 11px;
       border: 2px solid var(--line);
       background: var(--accent);
@@ -148,7 +154,6 @@
       font-weight: 950;
       letter-spacing: .1em;
       text-transform: uppercase;
-      transform: rotate(-3deg);
     }
     .actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 30px; }
     .button {
@@ -314,8 +319,8 @@
       .nav { gap: 14px; }
       .nav a { font-size: .75rem; }
       .hero { grid-template-columns: 1fr; gap: 28px; padding-block: 66px 59px; }
-      .hero-portrait { width: min(220px, 68%); }
-      .hero-badge { bottom: 12px; left: -8px; font-size: .64rem; }
+      .hero-portrait { width: min(280px, 82%); justify-self: center; margin-inline: auto; }
+      .hero-badge { bottom: 12px; left: 12px; font-size: .64rem; }
       .project { grid-template-columns: 48px minmax(0, 1fr); gap: 15px; padding: 21px 17px; }
       .project-number { font-size: 2.1rem; }
       .project-mark { grid-column: 2; grid-row: 1; justify-self: start; margin-bottom: -5px; }
