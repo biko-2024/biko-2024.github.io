@@ -212,6 +212,9 @@
       text-transform: uppercase;
       white-space: nowrap;
     }
+    .project-links { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 16px; }
+    .project-links .button { min-height: 36px; padding: 6px 12px; gap: 6px; font-size: .76rem; box-shadow: 2px 2px 0 var(--line); }
+    .project-links .button:hover { box-shadow: 1px 1px 0 var(--ink); transform: translate(1px, 1px); }
 
     .toolbox {
       display: grid;
@@ -359,7 +362,13 @@
               <h3>CBTP Cooperative E-Commerce Platform</h3>
               <p class="project-meta">Volunteer Developer <span aria-hidden="true">·</span> Sep 2023 – Apr 2025</p>
               <p>Built scalable backend modules for product, order, and payment management for cooperative stores.</p>
-              <div class="tags" aria-label="Technologies"><span class="tag">PHP</span><span class="tag">Laravel</span><span class="tag">MySQL</span></div>
+              <div class="tags" aria-label="Technologies"><span class="tag">PHP</span><span class="tag">Laravel</span><span class="tag">TiDB Cloud</span><span class="tag">React</span><span class="tag">Vite</span><span class="tag">Telegram Bot API</span></div>
+              <div class="project-links" aria-label="Project links">
+                <a class="button primary" href="https://cbtp-pahse3.vercel.app" target="_blank" rel="noopener noreferrer">Live Web App <span aria-hidden="true">↗</span></a>
+                <a class="button" href="https://t.me/shemachoch_app_bot" target="_blank" rel="noopener noreferrer">Telegram Bot / Mini App <span aria-hidden="true">↗</span></a>
+                <a class="button" href="https://cbtp-pahse3.onrender.com" target="_blank" rel="noopener noreferrer">Backend API <span aria-hidden="true">↗</span></a>
+                <a class="button" href="https://github.com/biko-2024/CBTP-pahse3" target="_blank" rel="noopener noreferrer">Source Code <span aria-hidden="true">↗</span></a>
+              </div>
             </div>
             <span class="project-mark">E-commerce</span>
           </article>
