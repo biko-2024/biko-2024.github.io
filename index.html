@@ -150,6 +150,28 @@
     }
     .button:hover { box-shadow: var(--shadow-hover); transform: translate(3px, 3px); }
     .button.primary { background: var(--accent); color: #111; }
+    button.button { font-family: inherit; color: var(--ink); cursor: pointer; }
+    button.button.primary { color: #111; }
+    button:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .copy-feedback {
+      min-height: 1.5em;
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: .82rem;
+      font-weight: 700;
+    }
+    .copy-feedback a { font-weight: 850; text-underline-offset: 3px; }
+    .link-button {
+      padding: 0;
+      border: 0;
+      background: none;
+      color: inherit;
+      font: inherit;
+      font-weight: 850;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      cursor: pointer;
+    }
 
     section { padding-block: 28px 76px; }
     .section-heading {
@@ -315,11 +337,12 @@
           <h1 id="hero-title">Bikila <span class="highlight">Belay</span></h1>
           <p class="hero-copy"><strong>BSc in Computer Science, Jimma University.</strong> I build thoughtful web and mobile products, from resilient offline-first apps to scalable platforms and APIs.</p>
           <div class="actions" aria-label="Contact and profile links">
-            <a class="button primary" href="mailto:bikilab04@gmail.com">Email <span aria-hidden="true">↗</span></a>
+            <button class="button primary" type="button" data-copy="bikilab04@gmail.com" data-display="bikilab04@gmail.com" data-action-href="mailto:bikilab04@gmail.com" data-action-label="Open mail app" aria-label="Copy email address bikilab04@gmail.com">Email</button>
             <a class="button" href="https://github.com/biko-2024" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-            <a class="button" href="tel:+251918365217">Phone</a>
+            <button class="button" type="button" data-copy="+251918365217" data-display="+251 918 365 217" data-action-href="tel:+251918365217" data-action-label="Open phone app" aria-label="Copy phone number +251 918 365 217">+251 918 365 217</button>
             <a class="button" href="BikilaBelayCV.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
           </div>
+          <p class="copy-feedback" id="copy-feedback" aria-live="polite"></p>
         </div>
         <div class="hero-stamp" aria-label="Based in Addis Ababa, Ethiopia">
           <b>ADD<br>ETH</b>
@@ -427,7 +450,7 @@
       <div class="footer-main">
         <h2>Let's build<br>something.</h2>
         <div class="footer-links">
-          <a href="mailto:bikilab04@gmail.com">Email me ↗</a>
+          <button class="link-button" type="button" data-copy="bikilab04@gmail.com" data-display="bikilab04@gmail.com" aria-label="Copy email address bikilab04@gmail.com">bikilab04@gmail.com</button>
           <a href="https://github.com/biko-2024" target="_blank" rel="noopener noreferrer">Find me on GitHub ↗</a>
         </div>
       </div>
@@ -436,5 +459,63 @@
       </div>
     </footer>
   </div>
+  <script>
+    (() => {
+      const feedback = document.getElementById("copy-feedback");
+      const timers = new WeakMap();
+
+      async function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(text);
+            return true;
+          } catch {
+            // Fall back to execCommand when Clipboard API is blocked.
+          }
+        }
+        const field = document.createElement("textarea");
+        field.value = text;
+        field.setAttribute("readonly", "");
+        field.style.position = "fixed";
+        field.style.opacity = "0";
+        document.body.appendChild(field);
+        field.select();
+        const ok = document.execCommand("copy");
+        field.remove();
+        return ok;
+      }
+
+      document.querySelectorAll("[data-copy]").forEach((btn) => {
+        const originalText = btn.textContent;
+
+        btn.addEventListener("click", async () => {
+          const value = btn.dataset.copy;
+          const display = btn.dataset.display || value;
+          let copied = false;
+
+          try {
+            copied = await copyText(value);
+          } catch {
+            copied = false;
+          }
+
+          clearTimeout(timers.get(btn));
+          btn.textContent = copied ? "Copied ✓" : display;
+
+          if (feedback && btn.dataset.actionHref) {
+            feedback.textContent = copied ? "Copied " + display + " · " : display + " · ";
+            const link = document.createElement("a");
+            link.href = btn.dataset.actionHref;
+            link.textContent = (btn.dataset.actionLabel || "Open") + " ↗";
+            feedback.appendChild(link);
+          }
+
+          timers.set(btn, setTimeout(() => {
+            btn.textContent = originalText;
+          }, 2200));
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
