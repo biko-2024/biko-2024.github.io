@@ -380,6 +380,32 @@
     .project-links { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 16px; }
     .project-links .button { min-height: 36px; padding: 6px 12px; gap: 6px; font-size: .76rem; box-shadow: 2px 2px 0 var(--line); }
     .project-links .button:hover { box-shadow: 1px 1px 0 var(--line); transform: translate(1px, 1px); }
+    .project-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 148px));
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .project-shot {
+      margin: 0;
+      border: 2px solid var(--line);
+      background: var(--paper);
+      box-shadow: 3px 3px 0 var(--line);
+      overflow: hidden;
+      transition: transform 0.15s ease, box-shadow 0.28s ease, border-color 0.28s ease, background-color 0.28s ease;
+    }
+    .project-shot:hover { box-shadow: 1px 1px 0 var(--line); transform: translate(2px, 2px); }
+    .project-shot a { display: block; text-decoration: none; }
+    .project-shot img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 20; object-fit: cover; object-position: top; }
+    .project-shot figcaption {
+      padding: 6px 8px;
+      border-top: 1.5px solid var(--line);
+      font-size: .68rem;
+      font-weight: 850;
+      letter-spacing: .02em;
+      text-align: center;
+      color: var(--ink);
+    }
 
     .toolbox {
       display: grid;
@@ -445,6 +471,8 @@
       .project-number { font-size: 2.1rem; }
       .project-mark { grid-column: 2; grid-row: 1; justify-self: start; margin-bottom: -5px; }
       .project-content { grid-column: 2; }
+      .project-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+      .project-shot figcaption { padding: 5px 4px; font-size: .62rem; }
       .section-heading { align-items: start; flex-direction: column; gap: 9px; }
       .toolbox, .details { grid-template-columns: 1fr; }
       .footer-main { align-items: start; flex-direction: column; }
@@ -543,7 +571,32 @@
               <h3>ATAIPA Project</h3>
               <p class="project-meta">Full-Stack Mobile Developer <span aria-hidden="true">·</span> Feb 2026 – May 2026</p>
               <p>Offline-first mobile fitness tracking system with resilient cloud sync, AI performance feedback, and multilingual support in English, Amharic, and Afaan Oromo.</p>
-              <div class="tags" aria-label="Technologies"><span class="tag">React Native</span><span class="tag">FastAPI</span><span class="tag">Python</span></div>
+              <div class="tags" aria-label="Technologies"><span class="tag">React Native</span><span class="tag">Expo</span><span class="tag">FastAPI</span><span class="tag">Python</span><span class="tag">SQLite</span></div>
+              <div class="project-gallery" aria-label="ATAIPA app screenshots">
+                <figure class="project-shot">
+                  <a href="assets/ataipa/athlete-today.jpg" target="_blank" rel="noopener noreferrer">
+                    <img src="assets/ataipa/athlete-today.jpg" alt="ATAIPA athlete home dashboard showing daily steps and sync status" loading="lazy">
+                  </a>
+                  <figcaption>Athlete Today</figcaption>
+                </figure>
+                <figure class="project-shot">
+                  <a href="assets/ataipa/workout-track.jpg" target="_blank" rel="noopener noreferrer">
+                    <img src="assets/ataipa/workout-track.jpg" alt="ATAIPA GPS workout tracker map with exercise types and distance goals" loading="lazy">
+                  </a>
+                  <figcaption>GPS Tracker</figcaption>
+                </figure>
+                <figure class="project-shot">
+                  <a href="assets/ataipa/coach-dashboard.jpg" target="_blank" rel="noopener noreferrer">
+                    <img src="assets/ataipa/coach-dashboard.jpg" alt="ATAIPA coach dashboard showing assigned athletes and today actions" loading="lazy">
+                  </a>
+                  <figcaption>Coach Dashboard</figcaption>
+                </figure>
+              </div>
+              <div class="project-links" aria-label="Project links">
+                <a class="button primary" href="https://ataipa-api.onrender.com/docs" target="_blank" rel="noopener noreferrer">Live API Docs <span aria-hidden="true">↗</span></a>
+                <a class="button" href="https://ataipa-api.onrender.com" target="_blank" rel="noopener noreferrer">Backend API <span aria-hidden="true">↗</span></a>
+                <a class="button" href="https://github.com/biko-2024/ATAIPA" target="_blank" rel="noopener noreferrer">Source Code <span aria-hidden="true">↗</span></a>
+              </div>
             </div>
             <span class="project-mark">Mobile</span>
           </article>
