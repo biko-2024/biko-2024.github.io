@@ -356,6 +356,16 @@
     .project h3 { margin: 0; font-size: clamp(1.2rem, 2.7vw, 1.6rem); font-weight: 900; letter-spacing: -.045em; line-height: 1.2; }
     .project-meta { margin: 6px 0 14px; color: var(--muted); font-size: .84rem; font-weight: 700; }
     .project p:not(.project-meta) { max-width: 740px; margin: 0; }
+    .project-highlights {
+      max-width: 740px;
+      margin: 12px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: .9rem;
+      line-height: 1.55;
+      transition: color 0.28s ease;
+    }
+    .project-highlights li + li { margin-top: 4px; }
     .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 17px; }
     .tag {
       padding: 4px 9px;
@@ -671,6 +681,25 @@
               </div>
             </div>
             <span class="project-mark">Security</span>
+          </article>
+          <article class="project">
+            <div class="project-number" aria-hidden="true">06</div>
+            <div class="project-content">
+              <h3>AAESAA Smart Pole Grid Guard</h3>
+              <p class="project-meta">Energy &amp; Smart Grid Monitoring <span aria-hidden="true">·</span> Real-Time Anomaly Detection</p>
+              <p>Real-time power monitoring and anomaly detection dashboard for Addis Ababa's smart streetlight and 11 kW EV-charger corridors (Piassa, Bole-Estifanos, 4-Kilo, and Mexico). Uses a hybrid hard-limit + adaptive Welford Z-score detector (F1 = 1.0000 on benchmark) to flag cable cuts, feeder outages, voltage sags/surges, overloads, and low power factor, correlates corridor-wide failures, and estimates kWh/ETB impact.</p>
+              <ul class="project-highlights" aria-label="Key highlights">
+                <li>12-pole live monitoring every 3 seconds</li>
+                <li>Root-cause incident deduplication with auto-resolve</li>
+                <li>Interactive Addis Ababa map</li>
+                <li>Local SQLite + CSV storage</li>
+              </ul>
+              <div class="tags" aria-label="Technologies"><span class="tag">Python</span><span class="tag">Dash</span><span class="tag">SQLite</span><span class="tag">Anomaly Detection</span><span class="tag">Energy / Smart Grid</span></div>
+              <div class="project-links" aria-label="Project links">
+                <a class="button primary" href="https://github.com/biko-2024" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+            <span class="project-mark">Smart Grid</span>
           </article>
         </div>
       </section>
