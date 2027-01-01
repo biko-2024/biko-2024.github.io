@@ -967,6 +967,13 @@
     }
     .input::placeholder { color: var(--subtle); }
     .input:focus { border-color: var(--accent); outline: none; }
+    .input:-webkit-autofill,
+    .input:-webkit-autofill:hover,
+    .input:-webkit-autofill:focus {
+      -webkit-box-shadow: 0 0 0 1000px var(--bg) inset;
+      -webkit-text-fill-color: var(--text);
+      caret-color: var(--text);
+    }
     textarea.input { min-height: 118px; resize: vertical; }
     .contact-form .btn-primary { width: 100%; margin-top: 4px; }
     .form-note {
@@ -1639,7 +1646,10 @@
             </div>
           </div>
 
-          <form class="contact-form reveal" id="contact-form" action="" method="POST" novalidate>
+          <form class="contact-form reveal" id="contact-form" action="https://formsubmit.co/ajax/bikilab04@gmail.com" method="POST" novalidate>
+            <input type="hidden" name="_subject" value="New message from biko-2024.github.io">
+            <input type="hidden" name="_template" value="table">
+            <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
             <div class="form-row">
               <div class="field">
                 <label for="first-name">First Name</label>
@@ -2030,39 +2040,42 @@
         if (e.key === "Escape") closeModal();
       });
 
-      // Contact form handler (Formspree / Web3Forms ready)
+      // Contact form handler (FormSubmit AJAX — works with zero backend)
       const contactForm = document.getElementById("contact-form");
       const formStatus = document.getElementById("form-status");
       if (contactForm && formStatus) {
+        const submitBtn = contactForm.querySelector('button[type="submit"]');
         contactForm.addEventListener("submit", async (e) => {
-          if (!contactForm.reportValidity()) {
-            e.preventDefault();
-            return;
-          }
-          const action = (contactForm.getAttribute("action") || "").trim();
-          if (!action) {
-            e.preventDefault();
-            formStatus.className = "form-status show";
-            formStatus.innerHTML = 'Contact form endpoint is not configured yet. Please email <a href="mailto:bikilab04@gmail.com">bikilab04@gmail.com</a> or click Copy on the left.';
-            return;
-          }
           e.preventDefault();
+          if (!contactForm.reportValidity()) return;
+          const action = (contactForm.getAttribute("action") || "").trim();
+          if (!action) return;
+
           formStatus.className = "form-status show";
           formStatus.textContent = "Sending message...";
+          if (submitBtn) submitBtn.disabled = true;
+
           try {
+            const payload = new FormData(contactForm);
             const res = await fetch(action, {
               method: "POST",
-              body: new FormData(contactForm),
+              body: payload,
               headers: { Accept: "application/json" }
             });
-            if (res.ok) {
+            const data = await res.json().catch(() => ({}));
+            const ok = res.ok && (data.success === undefined || data.success === true || data.success === "true");
+            if (ok) {
               contactForm.reset();
               formStatus.textContent = "Message sent! Thanks for reaching out — I'll get back to you soon.";
+            } else if (data.message) {
+              formStatus.textContent = data.message;
             } else {
               formStatus.textContent = "Could not send right now. Please reach out directly at bikilab04@gmail.com.";
             }
           } catch {
             formStatus.textContent = "Network error while sending. Please email bikilab04@gmail.com directly.";
+          } finally {
+            if (submitBtn) submitBtn.disabled = false;
           }
         });
       }
