@@ -1646,11 +1646,9 @@
             </div>
           </div>
 
-          <form class="contact-form reveal" id="contact-form" action="https://formsubmit.co/bikilab04@gmail.com" method="POST" novalidate>
+          <form class="contact-form reveal" id="contact-form" action="https://formspree.io/f/mbgybeav" method="POST" novalidate>
             <input type="hidden" name="_subject" value="New message from biko-2024.github.io">
-            <input type="hidden" name="_template" value="table">
-            <input type="hidden" name="_next" value="https://biko-2024.github.io/#contact">
-            <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
             <div class="form-row">
               <div class="field">
                 <label for="first-name">First Name</label>
@@ -2041,7 +2039,7 @@
         if (e.key === "Escape") closeModal();
       });
 
-      // Contact form handler (FormSubmit AJAX JSON + direct POST / Gmail fallback)
+      // Contact form handler (Formspree AJAX JSON + Gmail fallback)
       const contactForm = document.getElementById("contact-form");
       const formStatus = document.getElementById("form-status");
       if (contactForm && formStatus) {
@@ -2062,22 +2060,20 @@
 
           const jsonPayload = {
             name: fullName,
+            first_name: firstName,
+            last_name: lastName,
             email: senderEmail,
             message: message,
             _subject: subject,
-            _template: "table",
-            _honey: (fd.get("_honey") || "").toString()
+            _gotcha: (fd.get("_gotcha") || "").toString()
           };
-          const ajaxUrl = action.includes("/ajax/")
-            ? action
-            : action.replace("https://formsubmit.co/", "https://formsubmit.co/ajax/");
 
           formStatus.className = "form-status show";
           formStatus.textContent = "Sending message...";
           if (submitBtn) submitBtn.disabled = true;
 
           try {
-            const res = await fetch(ajaxUrl, {
+            const res = await fetch(action, {
               method: "POST",
               headers: {
                 "Content-Type": "application/json",
@@ -2086,12 +2082,11 @@
               body: JSON.stringify(jsonPayload)
             });
             const data = await res.json().catch(() => ({}));
-            const ok = res.ok && (data.success === undefined || data.success === true || data.success === "true");
-            if (ok) {
+            if (res.ok) {
               contactForm.reset();
               formStatus.textContent = "Message sent! Thanks for reaching out — I'll get back to you soon.";
-            } else if (data.message) {
-              formStatus.textContent = data.message;
+            } else if (Array.isArray(data.errors) && data.errors.length) {
+              formStatus.textContent = data.errors.map((err) => err.message).join(" ");
             } else {
               throw new Error("submit-failed");
             }
@@ -2102,32 +2097,13 @@
               + "&body=" + encodeURIComponent("From: " + fullName + " <" + senderEmail + ">\n\n" + message);
 
             formStatus.innerHTML = "";
-            formStatus.appendChild(document.createTextNode("Direct send was blocked by the browser/network. "));
-
-            const fallbackActions = document.createElement("span");
-            fallbackActions.style.display = "inline-flex";
-            fallbackActions.style.flexWrap = "wrap";
-            fallbackActions.style.gap = "10px";
-            fallbackActions.style.marginLeft = "4px";
-
-            const directBtn = document.createElement("button");
-            directBtn.type = "button";
-            directBtn.className = "copy-chip";
-            directBtn.textContent = "Send via Form Page";
-            directBtn.addEventListener("click", () => {
-              contactForm.target = "_blank";
-              HTMLFormElement.prototype.submit.call(contactForm);
-            });
-
+            formStatus.appendChild(document.createTextNode("Could not send right now. "));
             const gmailLink = document.createElement("a");
             gmailLink.href = gmailUrl;
             gmailLink.target = "_blank";
             gmailLink.rel = "noopener noreferrer";
             gmailLink.textContent = "Open in Gmail ↗";
-
-            fallbackActions.appendChild(directBtn);
-            fallbackActions.appendChild(gmailLink);
-            formStatus.appendChild(fallbackActions);
+            formStatus.appendChild(gmailLink);
           } finally {
             if (submitBtn) submitBtn.disabled = false;
           }
