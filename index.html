@@ -1503,8 +1503,8 @@
               <p>BSc in Computer Science — Jimma Institute of Technology, Jimma University (Graduated June 25, 2026 · <strong>CGPA 3.44</strong> · Exit Exam Passed).</p>
               <div class="bento-subgrid">
                 <div class="bento-sub">
-                  <small>Grades 10–12 · Burka Harbu</small>
-                  <span>93.25% (#2) · 91.68% (#1) · 92.77% (#2)</span>
+                  <small>Core Discipline</small>
+                  <span>Software &amp; Security Systems</span>
                 </div>
                 <div class="bento-sub">
                   <small>Spoken Languages</small>
@@ -1963,30 +1963,30 @@
     </div>
   </div>
 
-  <!-- Floating Portfolio AI Assistant -->
-  <button class="ai-fab" id="ai-fab" type="button" aria-expanded="false" aria-controls="ai-panel" aria-label="Open Bikila's Portfolio AI Assistant">
+  <!-- Floating Biko AI Assistant -->
+  <button class="ai-fab" id="ai-fab" type="button" aria-expanded="false" aria-controls="ai-panel" aria-label="Open Biko AI assistant">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/><path d="M19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9L19 16Z"/></svg>
-    <span>Ask AI</span>
+    <span>Biko AI</span>
   </button>
 
-  <section class="ai-panel" id="ai-panel" role="dialog" aria-label="Bikila's Portfolio AI Assistant" hidden>
+  <section class="ai-panel" id="ai-panel" role="dialog" aria-label="Biko AI assistant" hidden>
     <div class="ai-head">
       <div class="ai-title-wrap">
         <span class="ai-avatar" aria-hidden="true">
           <svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/></svg>
         </span>
         <div>
-          <strong>Bikila's Portfolio AI</strong>
+          <strong>Biko AI</strong>
           <small>Instant answers · Free &amp; built-in</small>
         </div>
       </div>
-      <button class="ai-close" id="ai-close" type="button" aria-label="Close AI assistant">×</button>
+      <button class="ai-close" id="ai-close" type="button" aria-label="Close Biko AI">×</button>
     </div>
     <div class="ai-messages" id="ai-messages" aria-live="polite"></div>
     <div class="ai-suggestions" aria-label="Suggested questions">
       <button class="ai-chip" type="button" data-ai-prompt="What are your top projects?">Top projects</button>
       <button class="ai-chip" type="button" data-ai-prompt="What is your tech stack?">Tech stack</button>
-      <button class="ai-chip" type="button" data-ai-prompt="Tell me about your cybersecurity work">Cybersecurity</button>
+      <button class="ai-chip" type="button" data-ai-prompt="What are Bikila's Grade 10-12 scores and CGPA?">Academic scores</button>
       <button class="ai-chip" type="button" data-ai-prompt="How can I contact or hire you?">Hire / Contact</button>
     </div>
     <form class="ai-form" id="ai-form" autocomplete="off">
@@ -2398,7 +2398,7 @@
         revealEls.forEach((el) => el.classList.add("visible"));
       }
 
-      // Floating Portfolio AI Assistant
+      // Floating Biko AI Assistant
       // Future upgrade: set AI_API_URL to a FastAPI or Cloudflare Worker endpoint
       // backed by a free Gemini API key — no key should ever live in frontend code!
       const AI_API_URL = "";
@@ -2586,9 +2586,9 @@
         },
         {
           id: "greeting",
-          terms: ["hi", "hello", "hey", "selam", "akkam", "greetings", "good morning", "good afternoon", "good evening"],
+          terms: ["hi", "hello", "hey", "selam", "akkam", "greetings", "good morning", "good afternoon", "good evening", "biko ai", "who are you", "your name"],
           reply: {
-            text: "Selam / Akkam! Hello! I'm Bikila's portfolio assistant. Ask me about his projects (AAESAA, Zebegna IDS, ATAIPA, CBTP, OSTA, Quiz Bot), tech stack, education, or how to hire him."
+            text: "Selam / Akkam! Hello! I'm Biko AI, Bikila's portfolio assistant. Ask me about his projects (AAESAA, Zebegna IDS, ATAIPA, CBTP, OSTA, Quiz Bot), tech stack, education & Grade 10–12 scores, or how to hire him."
           }
         }
       ];
@@ -2718,7 +2718,7 @@
           if (!aiGreeted) {
             aiGreeted = true;
             appendMessage("bot", {
-              text: "Hi! I'm Bikila's portfolio assistant. Ask me about his projects, skills, education, or how to get in touch — or click a topic below."
+              text: "Hi! I'm Biko AI, Bikila's assistant. Ask me about his projects, skills, academic scores, or how to get in touch — or click a topic below."
             });
           }
           if (aiInput) setTimeout(() => aiInput.focus(), 80);
