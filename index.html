@@ -2526,7 +2526,7 @@
         },
         {
           id: "skills",
-          terms: ["skill", "skills", "stack", "tech", "technology", "technologies", "language", "python", "react", "typescript", "javascript", "laravel", "php", "sql", "sqlite", "postgres", "mysql", "aws", "git", "docker", "tailwind", "vue", "dash"],
+          terms: ["skill", "skills", "stack", "tech", "technology", "technologies", "language", "python", "react", "typescript", "javascript", "laravel", "php", "fastapi", "node", "express", "sql", "sqlite", "postgres", "mysql", "mongodb", "tidb", "aws", "git", "tailwind", "vue", "dash", "plotly", "scapy"],
           reply: {
             text: "Here is Bikila's core technical stack:",
             bullets: [
@@ -2540,18 +2540,122 @@
           }
         },
         {
-          id: "education",
-          terms: ["education", "university", "jimma", "degree", "bsc", "study", "studied", "graduate", "graduated", "school", "coursework", "jit", "cgpa", "gpa", "grade", "grades", "transcript", "score", "scores", "rank", "secondary", "high school", "burka", "harbu", "exit exam", "grade 10", "grade 11", "grade 12", "10-12", "esslce"],
+          id: "grade9",
+          terms: ["grade 9", "g9", "9th", "ninth"],
+          mustContainDigit: "9",
           reply: {
-            text: "Bikila graduated with a BSc in Computer Science from Jimma Institute of Technology, Jimma University on June 25, 2026 (CGPA: 3.44, Exit Exam: Passed).",
+            text: "In Grade 9 (2011 E.C. / 2018–19) at Burka Harbu Secondary School, Bikila finished 1st in class both semesters with a 92.58% yearly average (Conduct: A).",
             bullets: [
-              "Burka Harbu Secondary School (2018–2022, Conduct A throughout)",
-              "Grade 10: 93.25% avg (Rank #2) · ICT 98% · Math 94% · Physics 91%",
-              "Grade 11: 91.68% avg (Rank #1) · ICT 97.5% · Math 87.5% · Physics 91%",
-              "Grade 12: 92.77% avg (Rank #2) · ICT 91.5% · Math 92% · Physics 93.5%",
-              "Coursework: Data Structures & Algorithms, Database Systems, Software Engineering, Web Development, Computer Networks & Security"
+              "Sem I: 91.75% (Rank #1) · Sem II: 93.41% (Rank #1) · Total avg: 1111",
+              "Top subjects: Chemistry 97.5, Math 96, English 95, Civics 95, Biology 94.5",
+              "Other subjects: Amharic 93.5, Geography 93, ICT 92.5, H.P.E 91.5, History 89, Afan Oromo 87.5, Physics 86"
+            ]
+          }
+        },
+        {
+          id: "grade10",
+          terms: ["grade 10", "g10", "10th", "tenth"],
+          mustContainDigit: "10",
+          reply: {
+            text: "In Grade 10 (2012 E.C. / 2019–20) at Burka Harbu Secondary School, Bikila scored a 93.25% average and ranked 2nd overall (Conduct: A; Semester II was paused due to COVID-19).",
+            bullets: [
+              "Total: 1119 · Average: 93.25% · Rank: #2",
+              "Top subjects: Geography 100, H.P.E 100, ICT 98, Amharic 96, Chemistry 95, Math 94",
+              "Other subjects: History 93, Afan Oromo 92, Civics 91, Physics 91, Biology 89, English 80"
+            ]
+          }
+        },
+        {
+          id: "grade11",
+          terms: ["grade 11", "g11", "11th", "eleventh"],
+          mustContainDigit: "11",
+          reply: {
+            text: "In Grade 11 (2013 E.C. / 2020–21) at Burka Harbu Secondary School, Bikila ranked 1st overall with a 91.68% yearly average (Conduct: A).",
+            bullets: [
+              "Sem I: 91.37% (Rank #2) · Sem II: 92% (Rank #1) · Total avg: 733.5",
+              "Subjects (avg): ICT 97.5, Civics 94, Afan Oromo 92, Biology 91, Physics 91, English 90.5, Chemistry 90, Math 87.5"
+            ]
+          }
+        },
+        {
+          id: "grade12",
+          terms: ["grade 12", "g12", "12th", "twelfth"],
+          mustContainDigit: "12",
+          reply: {
+            text: "In Grade 12 (2014 E.C. / 2021–22) at Burka Harbu Secondary School, Bikila achieved a 92.77% yearly average and ranked 2nd overall (Conduct: A).",
+            bullets: [
+              "Sem I: 92.22% (Rank #3) · Sem II: 93.33% (Rank #2) · Total avg: 835",
+              "Subjects (avg): Afan Oromo 95, Civics 95, Physics 93.5, Math 92, Chemistry 92, Biology 92, ICT 91.5, English 91, H.P.E 90.5"
+            ]
+          }
+        },
+        {
+          id: "grade8",
+          terms: ["grade 8", "g8", "8th", "eighth", "primary school", "elementary"],
+          mustContainDigit: "8",
+          reply: {
+            text: "In Grade 8 (2010 E.C. / 2018), Bikila completed primary education under the Oromia Education Bureau with a 71.85% average (79.50 percentile, promoted to Grade 9).",
+            bullets: [
+              "Top subjects: Civics (BLAG) 93.33, Biology 86.67, Math 85.00, Social Studies 81.67, Chemistry 78.33, Physics 71.11",
+              "Languages: Afan Oromo 68.33, Amharic 43.33, English 38.33"
+            ]
+          }
+        },
+        {
+          id: "esslce",
+          terms: ["esslce", "national exam", "matric", "entrance", "eaes", "leaving certificate", "grade 12 exam"],
+          reply: {
+            text: "On the Ethiopian Secondary School Leaving Certificate Examination (ESSLCE, Feb 2023 / Yekatit 2015 E.C.), Bikila scored 358 / 700 across 7 Natural Science subjects.",
+            bullets: [
+              "Chemistry 57 · Maths (Natural) 55 · Aptitude 52 · English 50",
+              "Civics 50 · Physics 48 · Biology 46"
+            ]
+          }
+        },
+        {
+          id: "exitexam",
+          terms: ["exit exam", "exit", "graduation exam", "national exit"],
+          reply: {
+            text: "Bikila passed Ethiopia's national university Exit Exam in Computer Science with a score of 55%, graduating from Jimma University on June 25, 2026 (CGPA: 3.44)."
+          }
+        },
+        {
+          id: "gpa",
+          terms: ["cgpa", "gpa", "university score", "cumulative", "degree score"],
+          reply: {
+            text: "Bikila graduated with a BSc in Computer Science (Regular) from Jimma Institute of Technology, Jimma University on June 25, 2026 with a CGPA of 3.44 (Exit Exam: Passed, 55%).",
+            links: [{ label: "Download CV (PDF)", href: "BikilaBelayCV.pdf", download: true }]
+          }
+        },
+        {
+          id: "education",
+          terms: ["education", "university", "jimma", "degree", "bsc", "study", "studied", "graduate", "graduated", "school", "coursework", "jit", "grade", "grades", "transcript", "score", "scores", "rank", "secondary", "high school", "burka", "harbu", "history", "background", "academic", "10-12", "9-12"],
+          reply: {
+            text: "Bikila graduated with a BSc in Computer Science from Jimma Institute of Technology, Jimma University on June 25, 2026 (CGPA: 3.44 · Exit Exam: Passed, 55%).",
+            bullets: [
+              "Burka Harbu Secondary School (2018–2022, Conduct A throughout):",
+              "Grade 9: 92.58% avg (#1) · Grade 10: 93.25% avg (#2)",
+              "Grade 11: 91.68% avg (#1) · Grade 12: 92.77% avg (#2)",
+              "ESSLCE National Exam (Feb 2023): 358 / 700 (Natural Science)",
+              "Ask about any specific grade (e.g. 'Grade 10' or 'Grade 12') for subject-by-subject scores!"
             ],
             links: [{ label: "Download CV (PDF)", href: "BikilaBelayCV.pdf", download: true }]
+          }
+        },
+        {
+          id: "about",
+          terms: ["about bikila", "who is bikila", "bikila bio", "bio", "summary", "profile"],
+          reply: {
+            text: "Bikila Belay is a Full-Stack Developer & Cybersecurity Engineer from Addis Ababa / Holeta, Ethiopia. He graduated from Jimma University (BSc Computer Science, 2026, CGPA 3.44) and focuses on offline-first mobile apps, real-time monitoring dashboards, and security tooling.",
+            bullets: [
+              "Top high-school performer (91.7%–93.3% avg across Grades 9–12, Rank #1–#2)",
+              "Interned at Oromia Science and Technology Authority (OSTA, 2025)",
+              "Speaks Afaan Oromo, Amharic, and English fluently"
+            ],
+            links: [
+              { label: "View Projects", href: "#projects", sameTab: true },
+              { label: "Download CV (PDF)", href: "BikilaBelayCV.pdf", download: true }
+            ]
           }
         },
         {
@@ -2588,24 +2692,94 @@
           id: "greeting",
           terms: ["hi", "hello", "hey", "selam", "akkam", "greetings", "good morning", "good afternoon", "good evening", "biko ai", "who are you", "your name"],
           reply: {
-            text: "Selam / Akkam! Hello! I'm Biko AI, Bikila's portfolio assistant. Ask me about his projects (AAESAA, Zebegna IDS, ATAIPA, CBTP, OSTA, Quiz Bot), tech stack, education & Grade 10–12 scores, or how to hire him."
+            text: "Selam / Akkam! Hello! I'm Biko AI, Bikila's portfolio assistant. Ask me about his projects (AAESAA, Zebegna IDS, ATAIPA, CBTP, OSTA, Quiz Bot), tech stack, education, Grades 8–12 & ESSLCE scores, CGPA, or how to hire him."
           }
         }
       ];
 
+      function editDistance(a, b) {
+        if (a === b) return 0;
+        const m = a.length, n = b.length;
+        if (!m) return n;
+        if (!n) return m;
+        const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+        for (let i = 0; i <= m; i++) dp[i][0] = i;
+        for (let j = 0; j <= n; j++) dp[0][j] = j;
+        for (let i = 1; i <= m; i++) {
+          for (let j = 1; j <= n; j++) {
+            const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+            dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+            if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+              dp[i][j] = Math.min(dp[i][j], dp[i - 2][j - 2] + 1);
+            }
+          }
+        }
+        return dp[m][n];
+      }
+
+      function normalizeQuery(raw) {
+        return raw
+          .toLowerCase()
+          .replace(/[^\w\s-]/g, " ")
+          .replace(/\b(gread|graed|gard|gred|grde)\b/g, "grade")
+          .replace(/\b(scool|schol|skool)\b/g, "school")
+          .replace(/\b(universty|univesity|univ)\b/g, "university")
+          .replace(/\b(scor|scors|reslut|result|results|mark|marks)\b/g, "score")
+          .replace(/\b(g\s*9|9th|ninth|nine)\b/g, "grade 9")
+          .replace(/\b(g\s*10|10th|tenth|ten)\b/g, "grade 10")
+          .replace(/\b(g\s*11|11th|eleventh|eleven)\b/g, "grade 11")
+          .replace(/\b(g\s*12|12th|twelfth|twelve)\b/g, "grade 12")
+          .replace(/\b(g\s*8|8th|eighth|eight)\b/g, "grade 8")
+          .replace(/\b(10|11|12|9|8)\s+grade\b/g, "grade $1")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
       function findLocalReply(query) {
-        const q = query.toLowerCase().trim();
+        const q = normalizeQuery(query);
+        const tokens = q.split(" ").filter(Boolean);
+
+        // If user asks for a range like "grade 10-12" or "10 12", show full overview
+        const mentionsRange = /\b(10\s*-\s*12|9\s*-\s*12|10\s+to\s+12|all\s+grades)\b/.test(query.toLowerCase());
+        const mentionsExam = /\b(esslce|matric|national\s+exam|entrance|eaes)\b/.test(q);
+        const mentionsExit = /\bexit\b/.test(q);
+
+        if (mentionsRange) return AI_KB.find((i) => i.id === "education").reply;
+        if (mentionsExam) return AI_KB.find((i) => i.id === "esslce").reply;
+        if (mentionsExit) return AI_KB.find((i) => i.id === "exitexam").reply;
+
+        // Direct single-grade check (handles typos like "what he get in 10 gread")
+        if (/\bgrade\b|\bscore\b|\bgot\b|\bget\b|\brank\b|\bavg\b|\baverage\b/.test(q)) {
+          const singleGrades = tokens.filter((t) => ["8", "9", "10", "11", "12"].includes(t));
+          const uniqueGrades = [...new Set(singleGrades)];
+          if (uniqueGrades.length === 1) {
+            const match = AI_KB.find((i) => i.mustContainDigit === uniqueGrades[0]);
+            if (match) return match.reply;
+          }
+        }
+
         let best = null;
         let bestScore = 0;
 
         for (const item of AI_KB) {
           let score = 0;
           for (const term of item.terms) {
-            if (q === term) score += 6;
-            else if (term.includes(" ") && q.includes(term)) score += 5;
-            else if (new RegExp("\\b" + term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b").test(q)) score += 3;
-            else if (term.length >= 4 && q.includes(term)) score += 1.5;
+            if (q === term) score += 8;
+            else if (term.includes(" ") && q.includes(term)) score += 6;
+            else if (tokens.includes(term)) score += 4;
+            else if (term.length >= 4 && !term.includes(" ")) {
+              if (q.includes(term)) {
+                score += 2;
+              } else {
+                const maxDist = term.length >= 7 ? 2 : 1;
+                if (tokens.some((tok) => Math.abs(tok.length - term.length) <= maxDist && editDistance(tok, term) <= maxDist)) {
+                  score += 2.5;
+                }
+              }
+            }
           }
+          // Slightly prefer specific entries over generic overview
+          if (item.id === "education" && bestScore >= 6) score -= 1;
           if (score > bestScore) {
             bestScore = score;
             best = item;
@@ -2614,7 +2788,7 @@
 
         if (best && bestScore > 0) return best.reply;
         return {
-          text: "I can help with Bikila's projects (AAESAA, Zebegna IDS, ATAIPA, CBTP, OSTA, Quiz Bot), technical skills, education, languages, CV, or contact details. Try one of the quick buttons below or ask directly!",
+          text: "I can help with Bikila's projects (AAESAA, Zebegna IDS, ATAIPA, CBTP, OSTA, Quiz Bot), technical skills, education, Grades 8–12 & ESSLCE scores, CGPA, languages, CV, or contact details. Try asking something like 'What did he get in Grade 10?' or pick a quick button below!",
           links: [
             { label: "View Projects", href: "#projects", sameTab: true },
             { label: "Download CV", href: "BikilaBelayCV.pdf", download: true }
